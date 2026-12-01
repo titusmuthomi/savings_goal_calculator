@@ -140,4 +140,13 @@ void main() {
       ThemeMode.light,
     );
   });
+
+  testWidgets('chart and progress expose semantics', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpApp(tester);
+    expect(find.bySemanticsLabel(RegExp('Projected balance chart')),
+        findsOneWidget);
+    expect(find.bySemanticsLabel('Savings progress'), findsOneWidget);
+    handle.dispose();
+  });
 }

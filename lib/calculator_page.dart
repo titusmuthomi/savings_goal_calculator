@@ -184,6 +184,8 @@ class _CalculatorPageState extends State<CalculatorPage> {
             key: const Key('progress'),
             value: pct,
             minHeight: 14,
+            semanticsLabel: 'Savings progress',
+            semanticsValue: '${(pct * 100).round()} percent',
           ),
         ),
         const SizedBox(height: 8),
@@ -238,15 +240,20 @@ class _CalculatorPageState extends State<CalculatorPage> {
         const SizedBox(height: 8),
         SizedBox(
           height: 180,
-          child: CustomPaint(
-            key: const Key('chart'),
-            size: Size.infinite,
-            painter: BalanceChartPainter(
-              balances: balances,
-              target: target,
-              lineColor: scheme.primary,
-              targetColor: scheme.tertiary,
-              gridColor: scheme.outlineVariant,
+          child: Semantics(
+            label: 'Projected balance chart: from ${formatMoney(current)} '
+                'to ${formatMoney(balances.last)} over $horizon months, '
+                'target ${formatMoney(target)}',
+            child: CustomPaint(
+              key: const Key('chart'),
+              size: Size.infinite,
+              painter: BalanceChartPainter(
+                balances: balances,
+                target: target,
+                lineColor: scheme.primary,
+                targetColor: scheme.tertiary,
+                gridColor: scheme.outlineVariant,
+              ),
             ),
           ),
         ),
